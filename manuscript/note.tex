@@ -1,0 +1,100 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Kurkov's composite-term conjecture via Halbeisen and Hungerbuehler's reduction lemma},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Prime divisors of primitive numerator polynomials; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Kurkov's composite-term conjecture via Halbeisen and Hungerb\"uhler's reduction lemma}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore;\\\small ChronoAI Pte Ltd, Singapore}
+\date{26 November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove Mikhail Kurkov's conjecture that every composite term is a product of two terms of index greater than one (OEIS A248667, third comment, 9 April 2022, revision 53), using the factorial-sum reduction lemma of Halbeisen and Hungerb\"uhler (1999, Definition 8 and Lemma 9; see also Sondow and Schalm, 2009, Proposition A.5). In fact, every nontrivial divisor pair consists of terms of the sequence. We also give a prime criterion for primitivity after an arbitrary integer shift of the factors in the defining polynomial.
+\end{abstract}
+
+\section{The numerator and its prime divisors}
+For $n\geq 1$, Kimberling's polynomial is the numerator over the full denominator $\prod_{i=1}^{n-1}(nx+i)$ in the sum of reciprocals of the successive prefix products, starting with $1$ \cite[Comments]{a248667}. Multiplying by that denominator gives
+\begin{equation}\label{eq:numerator}
+ P_n(x)=\sum_{j=0}^{n-1}\prod_{i=j+1}^{n-1}(nx+i),
+\end{equation}
+with empty products equal to $1$. The terms $a(1),a(2),\dots$ of A248667 are the positive $n$ for which $P_n$ is primitive, meaning that its integer coefficients have gcd $1$. Kurkov wrote: ``Conjecture: any composite term can be represented as a product $a(i)*a(j)$ ($i>1$, $j>1$) in at least one way'' \cite[third comment]{a248667}. The two indices may coincide.
+
+Write $F_m=\sum_{j=0}^{m}m!/j!$, the $m$th term of A000522 with $F_0=1$ \cite{a000522}. Define the set of excluded primes by
+\[
+ \mathcal B=\{p\text{ prime}: F_{p-1}\equiv 0\pmod p\}.
+\]
+
+\begin{theorem}\label{thm:main}
+For every positive integer $n$, $P_n$ is primitive if and only if no prime in $\mathcal B$ divides $n$. The increasing sequence $a$ exists, begins with $a(1)=1$, and for any term $a(k)=uv$ with $u,v>1$, both $u$ and $v$ are terms of index greater than one. In particular, the factorization of any term into prime terms is unique up to order.
+\end{theorem}
+
+\begin{proof}
+Equation~\eqref{eq:numerator} gives constant coefficient $F_{n-1}$, and all nonconstant coefficients are divisible by $n$. Only the summand $j=0$ can contribute to degree $n-1$ when $n>1$, so the leading coefficient is $n^{n-1}$. For $n=1$, $P_1=1$. Thus the primes dividing all coefficients are exactly the primes dividing both $n$ and $F_{n-1}$. This proves Peter J. Taylor's criterion $\gcd(n,F_{n-1})=1$ \cite[second comment, 8 April 2022]{a248667}; the leading coefficient in that comment should read $n^{n-1}$ rather than $n^n$.
+
+The recurrence $F_m=mF_{m-1}+1$ for $m\geq 1$ yields $F_{m+d}\equiv F_m\pmod d$ for every $d\geq 1$: at $m=0$ both sides are $1$ modulo $d$, and induction uses the same multiplier $m$ on each side. This is the reduction lemma of Halbeisen and Hungerb\"uhler \cite[Lemma~9]{hh}. Sondow and Schalm prove that the period is exactly $d$ \cite[Proposition~A.5]{ss}. For each prime $p\mid n$ we have $n-1\equiv p-1\pmod p$, so $p\mid F_{n-1}$ if and only if $p\mid F_{p-1}$. This proves the characterization.
+
+Since $F_2=5$, the prime $3$ is allowed and all the powers of $3$ are terms. The set therefore has an infinite increasing enumeration, and $P_1=1$ shows that its first term is $1$. If $uv$ is a term, every prime dividing $u$ or $v$ divides $uv$, so both factors are terms by the characterization. For $u,v>1$ their indices exceed $1$. Taking the ordinary prime factorization gives the final assertion.
+\end{proof}
+
+\section{Shifts and related OEIS entries}
+Define $Q_m(t)=\sum_{j=0}^{m}\prod_{i=j+1}^{m}(t+i)$ for $m\geq0$. Then $Q_0=1$, $P_n(x)=Q_{n-1}(nx)$, and the polynomial $q(n,x)$ in A248669 is $Q_{n-1}(x)$.
+
+\begin{corollary}\label{cor:shift}
+For $n\geq1$ and $r\in\mathbb Z$, $Q_{n-1}(nx+r)$ is primitive if and only if $F_{(r-1)\bmod p}\not\equiv0\pmod p$ for every prime $p\mid n$, where $(r-1)\bmod p$ denotes the least nonnegative residue. For each fixed $r$, its primitive indices are closed under products and positive divisors.
+\end{corollary}
+\begin{proof}
+For $n=1$ the polynomial is $1$. Otherwise the leading coefficient is $n^{n-1}$ and all nonconstant coefficients are multiples of $n$, so only the constant coefficient $Q_{n-1}(r)$ matters at each $p\mid n$. Among $1,\ldots,n-1$ take the last index $i$ for which $r+i\equiv0\pmod p$; allow $i=0$ if there is none, in which case $r\equiv0\pmod p$. Terms containing the factor $r+i$ vanish if $i>0$. The surviving products use the consecutive factors $1,\ldots,n-1-i$ modulo $p$, and $n-1-i=(r-1)\bmod p$. Their sum is $F_{n-1-i}$ modulo $p$. This excludes a fixed set of primes for each $r$, giving both closure properties.
+\end{proof}
+
+\paragraph{The original polynomial.}
+The excluded primes are exactly A064384, the set $\mathcal P^*$ of Sondow and Schalm \cite[Lemma~5.2]{ss}. For any $n\geq1$, reversing the factors shows that $(n-1)!/j!$ is congruent to $(-1)^{n-1-j}(n-1-j)!$ modulo $n$. Summing gives $F_{n-1}\equiv\sum_{k=0}^{n-1}(-1)^kk!\pmod n$. The numerators in \eqref{eq:numerator} give the coefficient arrays A248664 and A248665 in opposite orders. The theorem identifies the positions where the coefficient gcd in A248666 equals $1$.
+
+\paragraph{A distinct divisibility sequence.}
+A064383 consists of the positive $n$ with $n\mid F_{n-1}$. If $d\mid n$, then $F_{n-1}\equiv F_{d-1}\pmod d$. This proves divisor closure for A064383. If coprime $a,b$ lie in that sequence, then both $a$ and $b$ divide $F_{ab-1}$ by the same congruence; hence $ab$ also lies in A064383 \cite[Comments]{related}.
+
+\paragraph{Row sums and factorials.}
+At $x=1$, the suffix product of length $k$ in \eqref{eq:numerator} is $k!\binom{2n-1}{k}$, giving Peter Bala's A248668 formula. The same sum is $F_{2n-1}-((2n-1)!/(n-1)!)F_{n-1}$: the subtracted sum consists of the terms $(2n-1)!/j!$ with $0\leq j<n$. This corrects the factor $F_n$ in the A248668 subtraction formula, which gives $0$ instead of $1$ at $n=1$ \cite[Formulas]{siblings}. For each fixed $h\geq1$, grouping the series $\sum_{N\geq0}(\lfloor N/h\rfloor!)^h/N!$ into blocks $N=hm,\ldots,hm+h-1$ and using the common denominator $(hm+h-1)!$ gives the A248664 and A248665 factorial identity, with block numerator $(m!)^hP_h(m)$.
+
+\paragraph{The arrays defined by $Q_m$.}
+The rows of A248669 and A248670 are the coefficients of $q(n,t)$ in opposite orders. The recurrence $Q_m=(t+m)Q_{m-1}+1$ follows by factoring the final term $t+m$ from every nonempty product. At $t=0$ it gives $Q_m(0)=F_m$, the first column of A248669 and A248664 with row $m+1$. At $t=-1$ it gives $Q_m(-1)=F_{m-1}$ for $m\geq1$, starting at $Q_1(-1)=1$. This is the alternating row sum of A248669. Its second column is $D_m=Q_m'(0)$ for $m\geq1$. Differentiating gives $D_m=mD_{m-1}+F_{m-1}$ with $D_0=0$, so $D_m=m!\sum_{i=1}^m (1/i)\sum_{j=0}^{i-1}1/j!$, the defining formula of A093344 \cite[Comments and formulas]{siblings}.
+
+\section{Proof and finite checks}
+The pinned \href{https://raw.githubusercontent.com/the-omega-institute/trureturing/40ae81c09797bef5d9be159508ca5f85dae9f958/D5/S3/Arith/PolynomialValues/KurkovA248667CompositeFactorization.lean}{Lean file for Kurkov's conjecture} defines the numerator as \texttt{sourcePolynomial}. Its declaration \texttt{result} proves existence of the increasing enumeration and Kurkov's two-factor statement.
+\begin{itemize}
+\setlength\itemsep{0pt}
+\item \texttt{source\_prime\_support} proves the unshifted prime-divisor criterion.
+\item \texttt{source\_divisor\_closed} proves closure under positive divisors.
+\end{itemize}
+Prime factorization, the shifted criterion, and the related-entry identities have written proofs. Finite checks compare the criteria with exact coefficient gcds on bounded ranges and with the OEIS table \cite{bfile}.
+
+\begin{thebibliography}{9}
+\bibitem{a248667} C. Kimberling, \emph{OEIS A248667: Numbers $k$ for which coefficients of the polynomial $p(k,x)$ defined in Comments are relatively prime}, 2014, revision 53 (12 March 2026); comments by P. J. Taylor and M. Kurkov. \url{https://oeis.org/A248667/internal}.
+\bibitem{hh} L. Halbeisen and N. Hungerb\"uhler, \emph{Number theoretic aspects of a combinatorial function}, Notes on Number Theory and Discrete Mathematics 5(4) (1999), 138--150, Definition~8 and Lemma~9. \href{https://nntdm.net/volume-05-1999/number-4/138-150/}{Journal article}.
+\bibitem{ss} J. Sondow and K. Schalm, \emph{Which partial sums of the Taylor series for $e$ are convergents to $e$? (and a link to the primes $2,5,13,37,463$), II}, \href{https://arxiv.org/abs/0709.0671v3}{arXiv:0709.0671v3} (7 November 2009), Lemma~5.2 and Proposition~A.5. Earlier version: J. Sondow, with an appendix by K. Schalm, \href{https://arxiv.org/abs/0709.0671v1}{arXiv:0709.0671v1} (5 September 2007), \S A.2, Proposition~1.
+\bibitem{a000522} The OEIS Foundation Inc., \emph{OEIS A000522: Total number of ordered $k$-tuples of distinct elements from an $n$-element set}, revision 581; comment by P. Bala. \url{https://oeis.org/A000522/internal}.
+\bibitem{bfile} M. Marcus, \emph{Table for OEIS A248667}, entries 1--2000. \url{https://oeis.org/A248667/b248667.txt}.
+\bibitem{siblings} The OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}: \href{https://oeis.org/A248664/internal}{A248664}, \href{https://oeis.org/A248665/internal}{A248665}, \href{https://oeis.org/A248666/internal}{A248666}, \href{https://oeis.org/A248668/internal}{A248668}, \href{https://oeis.org/A248669/internal}{A248669}, \href{https://oeis.org/A248670/internal}{A248670}, \href{https://oeis.org/A093344/internal}{A093344}, and \href{https://oeis.org/A294039/internal}{A294039}.
+\bibitem{related} The OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}: \href{https://oeis.org/A064383/internal}{A064383} and \href{https://oeis.org/A064384/internal}{A064384}.
+\end{thebibliography}
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International (CC BY 4.0)}.
+\end{document}
