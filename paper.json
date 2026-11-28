@@ -31,6 +31,7 @@
     "concept_doi": null,
     "current_version": 2,
     "doi": null,
+    "kind": "note",
     "lean_source": null,
     "license": "CC-BY-4.0",
     "msc": [],
@@ -52,10 +53,12 @@
     "title": "Kurkov’s composite-term conjecture via Halbeisen and Hungerbühler’s reduction lemma",
     "versions": [
       {
+        "changelog": null,
         "previous_version": null,
         "published_on": "2026-11-27T21:30:14.902636998Z",
         "revision": "2",
-        "version": 2
+        "version": 2,
+        "version_label": null
       }
     ],
     "work": "kurkov-a248667"
