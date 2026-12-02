@@ -5,13 +5,15 @@
 We prove Mikhail Kurkov's conjecture that every composite term is a product of two terms of index greater than one (OEIS A248667, third comment, 9 April 2022, revision 53), using the factorial-sum reduction lemma of Halbeisen and Hungerbühler (1999, Definition 8 and Lemma 9; see also Sondow and Schalm, 2009, Proposition A.5). In fact, every nontrivial divisor pair consists of terms of the sequence. We also give a prime criterion for primitivity after an arbitrary integer shift of the factors in the defining polynomial.
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.24578334](https://doi.org/10.5281/zenodo.24578334)
+- Concept DOI: [https://doi.org/10.5281/zenodo.24578333](https://doi.org/10.5281/zenodo.24578333)
 - License: CC-BY-4.0
 - Version: 2
 - Mathesis record: [kurkov-a248667](https://mathesis-omega-research.apps.chrono-ai.fun/papers/kurkov-a248667?version=2)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). Kurkov’s composite-term conjecture via Halbeisen and Hungerbühler’s reduction lemma. Mathesis, version 2. https://mathesis-omega-research.apps.chrono-ai.fun/papers/kurkov-a248667?version=2
+Haobo Ma, Wenlin Zhang (2026). Kurkov’s composite-term conjecture via Halbeisen and Hungerbühler’s reduction lemma. Mathesis, version 2. https://doi.org/10.5281/zenodo.24578334
 
 ## Statement progress
 

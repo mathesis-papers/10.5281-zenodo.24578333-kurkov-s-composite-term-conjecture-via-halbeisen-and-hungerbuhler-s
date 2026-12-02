@@ -28,9 +28,9 @@
         "name": "Wenlin Zhang"
       }
     ],
-    "concept_doi": null,
+    "concept_doi": "10.5281/zenodo.24578333",
     "current_version": 2,
-    "doi": null,
+    "doi": "10.5281/zenodo.24578334",
     "kind": "note",
     "lean_source": null,
     "license": "CC-BY-4.0",
@@ -44,7 +44,7 @@
     "publication": "public",
     "published_on": "2026-11-27T21:30:14.902636998Z",
     "record": "kurkov-a248667",
-    "repository_name": "kurkov-a248667",
+    "repository_name": "10.5281-zenodo.24578333-kurkov-s-composite-term-conjecture-via-halbeisen-and-hungerbuhler-s",
     "source": {
       "bytes": 7699,
       "sha256": "9b0c550f5c25991a53fe8c55e5facc36541a1541829f4352f6eed8a1dac2d22d",
