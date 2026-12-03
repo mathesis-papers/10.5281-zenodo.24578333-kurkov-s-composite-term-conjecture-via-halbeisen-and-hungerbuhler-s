@@ -1,7 +1,7 @@
 {
   "git_blobs": {
     ".github/workflows/pages.yml": "b298a0d83333a8adae34041f61609f519d2bd10f",
-    ".mathesis/catalog-control.lock.json": "8815e499a15141f9bf04003e09e6cab75452077f",
+    ".mathesis/catalog-control.lock.json": "26d18747bec142e9cffd5f95047c7fd3af0a26b0",
     ".mathesis/generated.json": "c4eac689b15fd1cf313d330ed711ad6c33cb789b",
     "CHANGELOG.md": "c23a6f01d4b0c801f0591588a795349fe3b9a020",
     "CITATION.cff": "e0936590119a93653e100e0d227a6a4b111ce1fc",
@@ -36,7 +36,7 @@
   "schema": "mathesis.paper-collection.v1",
   "sha256": {
     ".github/workflows/pages.yml": "a37ef5aba69553920057e8a42baab71a9c7ba160931402c1e735ddee4747faf2",
-    ".mathesis/catalog-control.lock.json": "38ec87c7a7224098402313bf2b6db3d28af0c1e68bd473a22c15be4ad71056af",
+    ".mathesis/catalog-control.lock.json": "a46353939fb6dfc2f7f589756b8a01a9964c5c9cb5d85d2e9e5d982b723ae505",
     ".mathesis/generated.json": "f0d1bbf277dc7765056e7c619b1fe346a8f8293da65bde62615ee12c29886124",
     "CHANGELOG.md": "32337ca78f99ff7df6db2b82afc7db49d2318a056eb6db88bb79f633cdcea82c",
     "CITATION.cff": "e6235257c9a8daaf7f16e02059c2fe6b33e955bc2d72587044ecb74d6eb48ef6",
